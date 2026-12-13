@@ -34,7 +34,7 @@ In the repository settings, open **Pages**, choose **Deploy from a branch**, sel
 
 ## Before sharing widely
 
-- Replace the placeholder contact email `hello@ogapolat.dev` with an address you own (or change the button to your preferred contact destination).
+- Replace the GitHub profile contact links with your preferred professional email or contact destination when ready.
 - Add project screenshots and fuller case studies as they become available.
 - Confirm the public display name and location details are exactly how you want them.
 
