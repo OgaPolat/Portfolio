@@ -1,43 +1,29 @@
-# Oga — Personal Portfolio
+# Oga — Interactive Creative Technologist Portfolio
 
-A responsive, motion-led personal portfolio for **Oga Polat**. The visual direction takes inspiration from the memorable spatial interaction of [Bruno Simon](https://bruno-simon.com/) and the clarity-first structure of developer portfolios such as [Brittany Chiang](https://brittanychiang.com/). This is an original implementation, not a copy of either site.
+A lightweight, responsive personal portfolio for Oga Polat, published with GitHub Pages.
 
-## Included
+## Highlights
+- Custom orbital monogram identity and matching SVG favicon
+- Mobile-first layout with clear navigation and project filters
+- Selected live websites: Alihaydar Kebab and Deniz Kebab
+- Separate, clearly labelled self-initiated explorations across data, machine learning, local AI/voice, motion design, projection mapping and robotics concepts
+- Capability overview, about section, contact links and GitHub profile
+- Scroll reveals, subtle pointer interaction and reduced-motion support
+- No framework or build step required
 
-- Cinematic typography and an abstract orbital hero illustration
-- Selected work with project-specific visual treatments
-- About, principles, experiment lab and contact sections
-- Scroll reveal motion, pointer glow and responsive navigation
-- Reduced-motion support and a lightweight HTML/CSS/JS implementation
-- No build step or framework required
-
-## Featured projects
-
-- **Alihaydar Kebab** — [ali-haydar.com](https://ali-haydar.com/): restaurant website and mobile-first ordering platform.
-- **Deniz Kebab** — [GitHub Pages demo](https://ogapolat.github.io/DenizKebab/): restaurant website concept.
-
-The experiment lab describes areas of exploration (3D, Blender, motion and projection mapping), not completed client deliverables.
+## Project integrity
+The live website links are presented as deployed work. Other cards are explicitly labelled as concept studies, experiments, visual explorations or ongoing prototypes. They should be updated with real demos, screenshots, repositories and outcomes as those projects are completed. The portfolio does not claim that every listed discipline is an advanced or completed professional deliverable.
 
 ## Run locally
+Open `index.html` or run `python3 -m http.server 8000` and visit http://localhost:8000.
 
-Open `index.html` in a browser, or run a local server:
+## GitHub Pages
+Repository: https://github.com/OgaPolat/Portfolio
+Expected URL: https://ogapolat.github.io/Portfolio/
 
-```bash
-python3 -m http.server 8000
-```
+In Settings → Pages, select Deploy from a branch, branch `main`, folder `/(root)`.
 
-Then visit http://localhost:8000.
-
-## Publish with GitHub Pages
-
-In the repository settings, open **Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then save.
-
-## Before sharing widely
-
-- Replace the GitHub profile contact links with your preferred professional email or contact destination when ready.
-- Add project screenshots and fuller case studies as they become available.
-- Confirm the public display name and location details are exactly how you want them.
-
-## Credits
-
-Visual inspiration: [Bruno Simon](https://bruno-simon.com/) and [Brittany Chiang](https://brittanychiang.com/). Fonts: Manrope and DM Mono via Google Fonts.
+## Contact
+- GitHub: https://github.com/OgaPolat
+- Instagram: https://www.instagram.com/ogapolat2/
+- Phone / WhatsApp: +41 76 530 84 93
