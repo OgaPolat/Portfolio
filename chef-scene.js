@@ -148,7 +148,7 @@ if (canvas) {
   let width=1,height=1,raf=0,paused=false,mode=0;
   const modes=["KNEADING THE DOUGH","PIZZA IN PROGRESS","THE TEAM CELEBRATES"];
   const hint=document.querySelector("#chef-scene-hint");
-  if(hint) hint.addEventListener("click",()=>{mode=(mode+1)%3;hint.textContent=modes[mode]+" ↗";});
+  if(hint) hint.addEventListener("click",e=>{e.stopPropagation();mode=(mode+1)%3;hint.textContent=modes[mode]+" ↗";});
   const pointer={x:0,y:0};
   canvas.addEventListener("pointermove",e=>{
     const r=canvas.getBoundingClientRect(); pointer.x=(e.clientX-r.left)/r.width-.5; pointer.y=(e.clientY-r.top)/r.height-.5;
@@ -164,8 +164,8 @@ if (canvas) {
   function animate(){
     raf=requestAnimationFrame(animate);
     if(paused)return;
-    const t=clock.getElapsedTime();
     const dt=Math.min(clock.getDelta(),.04);
+    const t=clock.elapsedTime;
     chefs.forEach((chef,i)=>{
       const {body,arms,legs,role,phase}=chef.userData;
       const wave=Math.sin(t*(role==="toss"?2.4:1.8)+phase);
