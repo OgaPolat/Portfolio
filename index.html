@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="favicon.svg"><meta property="og:title" content="Oga Polat — Creative Technologist"><link rel="stylesheet" href="styles.css">
   <script defer src="script.js"></script>
+  <script type="module" src="chef-scene.js"></script>
 </head>
 <body>
   <div class="noise" aria-hidden="true"></div>
@@ -34,13 +35,12 @@
           <a class="round-link" href="#work" aria-label="Explore selected work"><span>↓</span></a>
         </div>
       </div>
-      <div class="hero-art" aria-label="Abstract orbital 3D-inspired artwork">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
-        <div class="planet"><div class="planet-shine"></div><div class="planet-ring"></div></div>
-        <div class="satellite satellite-a"></div><div class="satellite satellite-b"></div>
-        <div class="art-cross cross-a">✳</div><div class="art-cross cross-b">✳</div>
-        <div class="art-label label-top">CREATIVE<br>TECHNOLOGY</div><div class="art-label label-bottom">IDEAS IN<br>ORBIT <span>↗</span></div>
+      <div class="hero-art chef-hero-art" aria-label="Interactive 3D kitchen scene with animated chef characters">
+        <canvas id="chef-scene" aria-label="Three animated miniature chefs prepare a pizza"></canvas>
+        <div class="chef-scene-vignette" aria-hidden="true"></div>
+        <div class="art-label label-top">IDEAS<br>IN MOTION</div><div class="art-label label-bottom">BUILT TO<br>FEEL ALIVE <span>↗</span></div>
         <div class="art-coordinate">46°12' N<br>06°08' E</div>
+        <button class="chef-scene-hint" type="button" id="chef-scene-hint" aria-label="Change the chefs' animation">TAP THE SCENE ↗</button>
       </div>
       <div class="hero-meta"><span>GENEVA, SWITZERLAND</span><span>DESIGNING WHAT'S NEXT</span><span>SCROLL TO EXPLORE ↓</span></div>
     </section>
