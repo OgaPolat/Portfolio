@@ -71,3 +71,32 @@
 .project-wedding .visual-caption{position:absolute;left:20px;bottom:17px}
 @media(max-width:800px){.redesigned-home{grid-template-columns:1fr;gap:28px;min-height:auto}.redesigned-home .hero-art{width:100%;height:78vw;min-height:350px;max-height:570px}.redesigned-home .hero-copy h1{font-size:clamp(58px,12vw,90px)}.redesigned-home .hero-meta{margin-top:0}.project-grid{grid-template-columns:1fr}}
 @media(max-width:520px){.redesigned-home{padding-top:95px}.redesigned-home .hero-art{height:105vw;min-height:330px}.home-featured-top{align-items:flex-start;flex-direction:column}.wedding-frame{width:58%}}
+
+/* Homepage: standalone first impression with a lightweight CSS 3D sculpture */
+.home-page{min-height:0}
+.redesigned-home{min-height:calc(100svh - 82px);padding-top:clamp(55px,8vh,100px);padding-bottom:24px}
+.home-3d-art{isolation:isolate;background:radial-gradient(ellipse at 50% 48%,#242035 0%,#11121b 48%,#090a10 78%);perspective:1000px;overflow:hidden}
+.home-3d-art:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ffffff08,transparent 42%,#a58cff0a);pointer-events:none}
+.scene-stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 18% 22%,#fff9 50%,transparent 100%),radial-gradient(1px 1px at 78% 18%,#c7ff6b99 50%,transparent 100%),radial-gradient(2px 2px at 82% 72%,#fff8 50%,transparent 100%),radial-gradient(1px 1px at 25% 78%,#a58cff 50%,transparent 100%),radial-gradient(1px 1px at 50% 12%,#fff8 50%,transparent 100%);opacity:.65}
+.scene-core{position:absolute;width:38%;aspect-ratio:1;left:31%;top:29%;border-radius:50%;background:radial-gradient(circle at 29% 24%,#f1e9ff 0%,#b7a5ff 8%,#7865c3 25%,#393052 53%,#141522 76%);box-shadow:inset -28px -34px 55px #05060c, inset 12px 10px 30px #fff4,0 0 65px #9b83ff55,0 0 150px #7964c933;transform:translateZ(35px);animation:core-float 7s ease-in-out infinite}
+.scene-core-highlight{position:absolute;inset:5%;border-radius:50%;background:linear-gradient(145deg,#fff8,transparent 38%);filter:blur(12px)}
+.scene-core-contour{position:absolute;inset:17% 8% 23% 13%;border-radius:50%;border-top:1px solid #ffffff88;transform:rotate(-35deg);filter:blur(.3px)}
+.scene-orbit{position:absolute;left:8%;top:25%;width:84%;height:48%;border:1px solid #c7ff6b88;border-radius:50%;transform:rotate(-28deg) rotateX(67deg);box-shadow:0 0 18px #c7ff6b18;animation:orbit-drift 16s linear infinite}
+.scene-orbit-b{left:3%;top:30%;width:94%;height:38%;border-color:#a58cff88;transform:rotate(34deg) rotateX(66deg);animation-duration:21s;animation-direction:reverse}
+.scene-orbit-c{left:20%;top:12%;width:60%;height:74%;border-color:#ffffff33;transform:rotate(58deg) rotateY(65deg);animation:orbit-drift 25s linear infinite}
+.scene-ring{position:absolute;left:17%;top:43%;width:66%;height:18%;border:3px solid #d4ff8caa;border-left-color:transparent;border-right-color:#a58cff88;border-radius:50%;transform:rotate(-24deg) rotateX(65deg);filter:drop-shadow(0 0 9px #c7ff6b77);animation:ring-turn 12s ease-in-out infinite}
+.scene-satellite{position:absolute;width:13px;height:13px;border-radius:50%;background:#d4ff87;box-shadow:0 0 25px 7px #c7ff6b66;left:76%;top:25%;animation:satellite-pulse 3s ease-in-out infinite}
+.satellite-two{width:8px;height:8px;background:#b6a5ff;box-shadow:0 0 22px 6px #9b83ff77;left:19%;top:70%;animation-delay:1.4s}
+.scene-cross{position:absolute;color:#d4ff87;font-size:24px;left:17%;top:22%;text-shadow:0 0 18px #c7ff6b88}
+.cross-two{left:auto;top:auto;right:15%;bottom:22%;font-size:17px;color:#b7a5ff}
+.scene-label{position:absolute;left:7%;top:9%;font:9px/1.8 var(--mono);letter-spacing:.14em;color:#c9c5d7}
+.scene-label span{color:#c7ff6b}
+.scene-label-bottom{top:auto;left:auto;right:7%;bottom:10%;text-align:right}
+.scene-index{position:absolute;left:7%;bottom:8%;font:8px var(--mono);letter-spacing:.13em;color:#77758b}
+@keyframes core-float{0%,100%{transform:translateY(0) translateZ(35px)}50%{transform:translateY(-13px) translateZ(50px)}}
+@keyframes orbit-drift{to{transform:rotate(332deg) rotateX(67deg)}}
+@keyframes ring-turn{0%,100%{transform:rotate(-24deg) rotateX(65deg)}50%{transform:rotate(-16deg) rotateX(70deg)}}
+@keyframes satellite-pulse{0%,100%{transform:scale(.8);opacity:.75}50%{transform:scale(1.25);opacity:1}}
+@media(max-width:800px){.redesigned-home{min-height:auto;padding-top:70px}.redesigned-home .hero-art{min-height:390px;height:78vw;max-height:560px}}
+@media(max-width:520px){.redesigned-home{padding-top:60px}.redesigned-home .hero-art{height:100vw;min-height:330px}.scene-core{width:43%;left:28.5%;top:28%}.scene-index{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.scene-core,.scene-orbit,.scene-orbit-b,.scene-orbit-c,.scene-ring,.scene-satellite{animation:none}}
