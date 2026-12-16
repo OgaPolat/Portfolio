@@ -56,3 +56,30 @@
 .page-main{min-height:65vh}.inner-hero{padding-top:clamp(90px,13vw,170px);padding-bottom:55px}.inner-hero h1{font-size:clamp(54px,8vw,112px);margin:30px 0 22px;max-width:1000px}.inner-hero>p{max-width:570px;color:#9b9da7;font-size:14px;line-height:1.9}.page-section{padding-top:25px;padding-bottom:110px}.home-links{padding-top:95px;padding-bottom:120px}.page-link-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:42px}.page-link-grid>a{padding:28px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:175px;transition:background .25s}.page-link-grid>a:hover{background:#ffffff08}.page-link-grid>a>span{display:block;color:var(--lime);font:9px var(--mono);letter-spacing:.12em;margin-bottom:22px}.page-link-grid strong{font-size:clamp(18px,2vw,25px);letter-spacing:-.04em}.page-link-grid p{font-size:12px;line-height:1.7;color:#9699a4;max-width:340px}.site-footer{border-top:1px solid var(--line);padding:28px 6vw;display:flex;align-items:center;justify-content:space-between;gap:24px;color:#888b96;font:9px var(--mono);letter-spacing:.08em}.site-footer>div{display:flex;gap:22px;flex-wrap:wrap}.site-footer a:hover{color:var(--lime)}.topbar nav a[aria-current=page]{color:var(--lime)}.contact-page{padding:20px 8vw 90px;min-height:40vh}.contact-page-hero{padding-bottom:25px}.contact-page .contact-actions{justify-content:flex-start}.contact-page .contact-phone{text-align:left}.manifesto.page-section{padding-top:45px;padding-bottom:100px}
 @media(max-width:800px){.site-footer{align-items:flex-start;flex-direction:column}.site-footer>div{gap:16px}.inner-hero{padding-top:95px}.home-links{padding-top:65px}.page-link-grid>a{padding:20px;min-height:160px}}
 @media(max-width:520px){.page-link-grid{grid-template-columns:1fr}.page-link-grid>a{min-height:140px}.site-footer{padding:25px 6vw}.site-footer>div{flex-direction:column;gap:13px}.inner-hero h1{font-size:clamp(48px,13vw,72px)}}
+
+/* Image-led homepage and premium project cards */
+.redesigned-home{min-height:760px;padding-top:clamp(105px,13vw,155px);padding-bottom:28px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:4vw;position:relative}
+.redesigned-home .hero-copy{position:relative;z-index:2}
+.redesigned-home .hero-copy h1{font-size:clamp(58px,8.5vw,116px);line-height:.92;letter-spacing:-.085em}
+.redesigned-home .hero-art{position:relative;inset:auto;width:100%;height:min(64vw,650px);max-height:650px;min-height:420px;border-radius:3px;overflow:hidden;border:1px solid #ffffff1c;background:#15141b;box-shadow:0 30px 100px #0008}
+.hero-image-art img{width:100%;height:100%;object-fit:cover;object-position:48% center;display:block;filter:saturate(.85);transform:scale(1.015);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.hero-image-art:hover img{transform:scale(1.06)}
+.hero-image-shade{position:absolute;inset:0;background:linear-gradient(180deg,#08090d00 55%,#08090dcc 100%),linear-gradient(90deg,#08090d33,transparent 55%)}
+.hero-image-caption{position:absolute;left:22px;right:22px;bottom:20px;display:flex;justify-content:space-between;gap:12px;font:9px var(--mono);letter-spacing:.13em;color:#fff}
+.hero-image-orbit{position:absolute;top:22px;right:-35px;writing-mode:vertical-rl;font:8px var(--mono);letter-spacing:.22em;color:#fff9}
+.redesigned-home .hero-meta{grid-column:1/-1;margin-top:12px}
+.home-featured-top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:20px}
+.home-featured-top>a{font:9px var(--mono);color:var(--lime);letter-spacing:.1em}
+.home-links{padding-top:65px;padding-bottom:85px}
+.home-links .section-heading{margin-bottom:25px}
+.home-links .section-heading h2{font-size:clamp(36px,5vw,64px)}
+.home-links .page-link-grid{margin-top:22px}
+.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.project-wedding .wedding-visual{background:radial-gradient(ellipse at 50% 42%,#6d303d 0%,#321923 42%,#110f16 100%);display:grid;place-items:center;overflow:hidden;position:relative;min-height:350px}
+.wedding-glow{position:absolute;width:70%;aspect-ratio:1;border:1px solid #d7b47b55;border-radius:50%;box-shadow:0 0 0 28px #d7b47b0b,0 0 0 70px #d7b47b08,0 0 90px #d7b47b25}
+.wedding-frame{position:relative;width:56%;min-width:190px;aspect-ratio:4/5;border:1px solid #d8b982aa;outline:1px solid #d8b98244;outline-offset:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f2dfc0;background:linear-gradient(145deg,#421e2b,#1a111a);box-shadow:0 20px 70px #0009;text-align:center}
+.wedding-frame:before,.wedding-frame:after{content:"✦";position:absolute;color:#d9ba82;font-size:13px}.wedding-frame:before{top:12px;left:14px}.wedding-frame:after{bottom:12px;right:14px}
+.wedding-frame>span,.wedding-frame>i,.wedding-frame>b{font:7px var(--mono);letter-spacing:.19em}.wedding-frame strong{font:italic 64px Georgia,serif;line-height:.9;margin:20px 0;color:#f3d9a8}.wedding-frame>i{font-style:normal}.wedding-frame>b{position:absolute;bottom:25px;color:#d6b779;font-size:6px}
+.project-wedding .visual-caption{position:absolute;left:20px;bottom:17px}
+@media(max-width:800px){.redesigned-home{grid-template-columns:1fr;gap:28px;min-height:auto}.redesigned-home .hero-art{width:100%;height:78vw;min-height:350px;max-height:570px}.redesigned-home .hero-copy h1{font-size:clamp(58px,12vw,90px)}.redesigned-home .hero-meta{margin-top:0}.project-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.redesigned-home{padding-top:95px}.redesigned-home .hero-art{height:105vw;min-height:330px}.home-featured-top{align-items:flex-start;flex-direction:column}.wedding-frame{width:58%}}
