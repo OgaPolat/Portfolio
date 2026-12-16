@@ -10,3 +10,6 @@ const projectCards=document.querySelectorAll(".project-grid [data-category],.ext
 filterButtons.forEach(button=>button.addEventListener("click",()=>{const filter=button.dataset.filter;filterButtons.forEach(item=>{const active=item===button;item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active))});projectCards.forEach(card=>{const show=filter==="all"||card.dataset.category===filter;card.hidden=!show})}));
 const heroArt=document.querySelector(".hero-art");
 if(heroArt&&finePointer&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){window.addEventListener("pointermove",e=>{const x=(e.clientX/window.innerWidth-.5)*8,y=(e.clientY/window.innerHeight-.5)*8;heroArt.style.transform="translate3d("+x+"px,"+y+"px,0)"},{passive:true});}
+
+const currentPage=(location.pathname.split("/").pop()||"index.html");
+document.querySelectorAll(".topbar nav a").forEach(link=>{if(link.getAttribute("href")===currentPage)link.setAttribute("aria-current","page");});
