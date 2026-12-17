@@ -1,22 +1,16 @@
-# Portfolio image library
+# Portfolio online image library
 
-The About page has a simple browser-only image library.
+The About page includes two original photographs plus a shared online gallery.
 
-## How to use
+## How it works
+- Open About on any phone, tablet or computer to see the same uploaded gallery.
+- Sign in with the approved portfolio admin email and password to upload or delete photos.
+- Upload multiple JPG, PNG, WEBP or GIF images (up to 10 MB each).
+- Files are stored in the separate **Oga Portfolio** Supabase Storage bucket `portfolio-images`; image records live in `public.portfolio_images`.
+- The two original photographs remain in the website repository and are always shown.
 
-1. Open the About page.
-2. Click **Upload images** or drag images into the upload area.
-3. Your images appear in the gallery and remain available after refreshing the page.
-4. Use **Download** to save a copy or **Delete** to remove an image.
+## Security
+The browser uses only the project's public publishable key. No service-role key or database password is placed in website files. Public visitors can read the gallery, but only user IDs added to `public.portfolio_admins` can upload, update or delete. Public signup is not used by the website. Create the owner's Auth user and add that user's UUID to `portfolio_admins` before enabling management.
 
-Supported formats: JPG, PNG, WEBP and GIF. Maximum size: 2 MB per image.
-
-## Important: where images are stored
-
-Images are saved in this browser's local storage on this device. They are not uploaded to GitHub, a server, or cloud storage. They will not automatically appear on another computer, phone, browser, or in a private/incognito window. Clearing this browser's site data can erase the library, so download copies of important images as a backup.
-
-This is the simple demo/local mode, similar to the default Deniz Kebab demo uploader. It does not require a Supabase project, account, password, or setup.
-
-## What "live mode" means
-
-Live mode stores image files in online cloud storage (for example, Supabase Storage) and saves their public image URLs in a database. After signing in, you can upload from one device and see the same images on another device. It requires a separate portfolio cloud project and secure access rules. The Alihaydar restaurant database must remain separate and untouched.
+## Project separation
+This is an independent Supabase project. It does not share tables, images, accounts or credentials with Alihaydar or Deniz Kebab.
