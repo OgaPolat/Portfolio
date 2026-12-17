@@ -23,9 +23,11 @@
     const fixed=originals.map((item,i)=>'<article class="library-card"><a class="library-image" href="'+esc(item.src)+'" target="_blank" rel="noreferrer"><img loading="lazy" src="'+esc(item.src)+'" alt="'+esc(item.name)+'"></a><div class="library-card-footer"><span>'+esc(item.name)+'</span><div><span>ORIGINAL PHOTO</span></div></div></article>').join('');
     const uploaded=images.map(item=>'<article class="library-card"><a class="library-image" href="'+esc(item.public_url)+'" target="_blank" rel="noreferrer"><img loading="lazy" src="'+esc(item.public_url)+'" alt="'+esc(item.file_name)+'"></a><div class="library-card-footer"><span title="'+esc(item.file_name)+'">'+esc(item.file_name)+'</span><div><button type="button" data-download="'+esc(item.id)+'">Download</button>'+(session?'<button type="button" data-delete="'+esc(item.id)+'" class="library-delete">Delete</button>':'')+'</div></div></article>').join('');
     $('libraryGrid').innerHTML=fixed+uploaded;
-    $('libraryWorkspace').hidden=!session;
+    $('libraryWorkspace').hidden=false;
     $('libraryLogin').hidden=Boolean(session);
     $('libraryUpload').disabled=!session;
+    $('libraryDrop').hidden=!session;
+    $('libraryLogout').hidden=!session;
   }
   async function loadImages() {
     const {data,error}=await supabase.from('portfolio_images').select('id,file_name,storage_path,public_url,content_type,size_bytes,created_at').order('created_at',{ascending:false});
