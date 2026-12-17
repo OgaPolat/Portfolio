@@ -1,6 +1,5 @@
-// Public browser configuration only. A publishable key is designed for client use.
-// Never add a Supabase secret/service_role key here.
+// Public browser configuration only. Never add a service-role or secret key here.
 window.PORTFOLIO_CONFIG = Object.freeze({
-  supabaseUrl: '',
-  publishableKey: ''
+  supabaseUrl: 'https://nvcdjkaddaisicgdgxjd.supabase.co',
+  publishableKey: 'sb_publishable_y7deyxtzSAFmCCnMbuoCiQ_cZqOft_2'
 });
