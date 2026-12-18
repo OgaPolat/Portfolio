@@ -62,7 +62,7 @@
     $('libraryFiles').value='';
     await loadImages();
     if(saved) setStatus(saved+' image(s) uploaded. They are now visible on every device.'+(failed?' '+failed+' failed.':''));
-    else if(failed)setStatus('No images uploaded. Check the message above.',true);
+    else if(failed)setStatus('Upload failed: '+selected.map(file=>file.name).join(', ')+'. '+(failed===selected.length?'Check your admin permission and the detailed error shown above.':'Some files could not be uploaded.'),true);
   }
   async function signIn(event) {
     event.preventDefault();
