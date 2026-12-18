@@ -16,11 +16,8 @@
   function render() {
     const total=images.length;
     $('libraryCount').textContent=total+' '+(total===1?'PHOTOGRAPH':'PHOTOGRAPHS');
-    $('libraryLoginForm').hidden=Boolean(session);
-    $('librarySignedIn').hidden=!session;
-    $('libraryUploadArea').hidden=!session;
     if(!total) {
-      $('libraryGrid').innerHTML='<div class="library-empty"><strong>The gallery is waiting for its first photograph.</strong><span>Sign in and add an image to start the collection.</span></div>';
+      $('libraryGrid').innerHTML='<div class="library-empty"><strong>Your gallery is ready for its first photograph.</strong><span>Use the Upload photos button below to add your images.</span></div>';
     } else {
       $('libraryGrid').innerHTML=images.map((item,index)=>'<article class="library-card"><a class="library-image" href="'+esc(item.public_url)+'" target="_blank" rel="noreferrer"><img loading="lazy" src="'+esc(item.public_url)+'" alt="'+esc(item.file_name)+'"></a><div class="library-card-footer"><span title="'+esc(item.file_name)+'">'+String(index+1).padStart(2,'0')+' / '+esc(item.file_name)+'</span>'+(session?'<button type="button" data-delete="'+esc(item.id)+'" class="library-delete" aria-label="Delete '+esc(item.file_name)+'">Delete photo</button>':'')+'</div></article>').join('');
     }
@@ -72,8 +69,10 @@
       if(error) throw error;
       session=data.session;
       $('libraryPassword').value='';
+      $('libraryLoginPanel').hidden=true;
       render();
-      status('Signed in. You can add and delete photographs.');
+      status('Signed in. Choose your photographs.');
+      $('libraryFiles').click();
     } catch(error) { status('Sign-in failed: '+(error.message||'Check your email and password.'),true); }
     finally { button.disabled=false; }
   }
@@ -96,12 +95,11 @@
       session=data.session;
       await loadImages();
       $('libraryLoginForm').addEventListener('submit',signIn);
-      $('libraryLogout').addEventListener('click',async()=>{
-        const {error}=await supabase.auth.signOut();
-        if(error) { status('Sign out failed: '+error.message,true); return; }
-        session=null; render(); status('Signed out. The public gallery is still visible.');
+      $('libraryLoginCancel').addEventListener('click',()=>$('libraryLoginPanel').hidden=true);
+      $('libraryUpload').addEventListener('click',()=>{
+        if(session) $('libraryFiles').click();
+        else $('libraryLoginPanel').hidden=false;
       });
-      $('libraryUpload').addEventListener('click',()=>$('libraryFiles').click());
       $('libraryFiles').addEventListener('change',event=>upload(event.target.files));
       $('libraryGrid').addEventListener('click',async event=>{
         const button=event.target.closest('[data-delete]');
@@ -109,7 +107,7 @@
       });
       supabase.auth.onAuthStateChange((_event,newSession)=>{session=newSession;render();});
       render();
-      status(session?'Your shared photo gallery is ready.':'Gallery is public. Sign in here to add or remove photos.');
+      status('');
     } catch(error) {
       status('Could not load the online gallery: '+(error.message||'Unknown connection error'),true);
     }
