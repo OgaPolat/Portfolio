@@ -66,7 +66,9 @@
     event.preventDefault();
     const button=$('libraryLoginButton'); button.disabled=true;
     try {
-      const {data,error}=await supabase.auth.signInWithPassword({email:$('libraryEmail').value.trim(),password:$('libraryPassword').value});
+      const identifier=$('libraryEmail').value.trim();
+      const email=identifier.toLowerCase()==='oga'?'ogapolat2@gmail.com':identifier;
+      const {data,error}=await supabase.auth.signInWithPassword({email,password:$('libraryPassword').value});
       if(error) throw error;
       session=data.session;
       $('libraryPassword').value='';
